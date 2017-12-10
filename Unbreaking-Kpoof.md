@@ -67,7 +67,7 @@ po_pf_all() {
     kubectl port-forward $(ns_param) $(po_select) $(port_x)
 }
 ```
-You can dig in to the code to see what's happening beneath the hood, but we're evaluating the local check (our unix port-range denial default) in `po_pf` which is now only evaluated if `-p or --port`=`true`, but I failed to implement a similar local port operator when refactoring to forward _all_ exposed ports.  **But wait a second...** If this is failing for a single port, it would stand to reason that it would fail for multiple exposed ports.  So in my original assumption, the transform worked as expected for most use cases (multiple exposed ports from one pod) but only failed when a single port was exposed.  An easy test proved the problem was greater than I had imagined:  Running `kpoof` against a pod with multiple ports exposed below our denied range also failed to respect the remote ports:
+You can dig in to the code to see what's happening beneath the hood, but we're evaluating the local check (our unix port-range denial default) in `po_pf` which is now only evaluated if `-p or --port`=`true`, but I failed to implement a similar local port operator when refactoring to forward _all_ exposed ports.  **But wait a second...** If this is failing for a single port, it would stand to reason that it would fail for multiple exposed ports.  So in my original (incorrect) assumption, the transform worked as expected for most use cases (multiple exposed ports from one pod) but only failed when a single port was exposed.  An easy test proved the problem was greater than I had imagined:  Running `kpoof` against a pod with multiple ports exposed below our denied range also failed to respect the remote ports:
 
 ```$ kpoof
 Namespace? (default farmotive):
